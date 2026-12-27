@@ -1,0 +1,22 @@
+services:
+  sawtpure:
+    build: .
+    image: sawtpure:1.0
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    # htdemucs runs on Replicate, so this box only runs FFmpeg: 512 MB is plenty.
+    mem_limit: 512m
+    cpus: 1
+    restart: unless-stopped
+    volumes:
+      - sawtpure-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  sawtpure-data:
