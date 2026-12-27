@@ -7,6 +7,7 @@ import busboy from "busboy";
 import { config, limits } from "./config.js";
 import { MediaError, ffmpegAvailable } from "./media.js";
 import { store } from "./jobs.js";
+import { spaceUrl } from "./hfspace.js";
 import { runJob } from "./pipeline.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -231,7 +232,13 @@ app.get("/api/health", async (_req, res) => {
     ok: ffmpeg,
     ffmpeg,
     separator: config.separator,
-    token_configured: config.separator === "mock" ? true : !!config.replicateToken,
+    token_configured:
+      config.separator === "mock"
+        ? true
+        : config.separator === "hfspace"
+          ? !!config.hfSpaceId || !!config.hfSpaceUrl
+          : !!config.replicateToken,
+    hfspace: config.separator === "hfspace" ? { space: config.hfSpaceId, url: spaceUrl(), token: !!config.hfToken } : null,
     queue: store.queue.length,
     running: store.running,
   });

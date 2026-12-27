@@ -23,6 +23,15 @@ export const config = {
     process.env.REPLICATE_VERSION ||
     "25a173108cff36ef9f80f854c162d01df9e6528be175794b81158fa03836d953",
   demucsModel: process.env.DEMUCS_MODEL || "htdemucs",
+
+  // Free path: his own ZeroGPU Space (a Gradio app that takes a video and
+  // returns a video). Used when SEPARATOR=hfspace.
+  hfSpaceId: process.env.HF_SPACE_ID || "Younesggs20/voiceonly",
+  hfSpaceUrl: process.env.HF_SPACE_URL || "", // override the derived *.hf.space URL
+  hfToken: process.env.HF_TOKEN || "", // only needed if the Space is private
+  hfSpaceApiName: process.env.HF_SPACE_API_NAME || "process",
+  hfSpaceWakeSeconds: num(process.env.HF_SPACE_WAKE_SECONDS, 120),
+  hfSpaceTimeoutSeconds: num(process.env.HF_SPACE_TIMEOUT_SECONDS, 600),
   demucsShifts: num(process.env.DEMUCS_SHIFTS, 1),
 
   rateUploadsPerHour: num(process.env.RATE_UPLOADS_PER_HOUR, 10),
